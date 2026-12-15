@@ -1,0 +1,9 @@
+{
+  "asset_id": "zingscreatures2:entity/mobs/cat/cat_mr_orange",
+  "baby_asset_id": "zingscreatures2:entity/mobs/cat/cat_mr_orange_baby",
+  "spawn_conditions": [
+    {
+      "priority": 0
+    }
+  ]
+}

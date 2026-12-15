@@ -1,0 +1,9 @@
+{
+  "asset_id": "zingscreatures2:entity/mobs/cat/cat_yuki",
+  "baby_asset_id": "zingscreatures2:entity/mobs/cat/cat_yuki_baby",
+  "spawn_conditions": [
+    {
+      "priority": 0
+    }
+  ]
+}

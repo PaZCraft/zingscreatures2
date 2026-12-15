@@ -1,0 +1,9 @@
+{
+  "asset_id": "zingscreatures2:entity/mobs/cat/cat_whiskers_ii",
+  "baby_asset_id": "zingscreatures2:entity/mobs/cat/cat_whiskers_ii_baby",
+  "spawn_conditions": [
+    {
+      "priority": 0
+    }
+  ]
+}

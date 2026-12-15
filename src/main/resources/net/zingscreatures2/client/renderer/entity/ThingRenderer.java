@@ -1,0 +1,5 @@
+package net.zingscreatures2.client.renderer.entity;
+
+public class ThingRenderer {
+
+}

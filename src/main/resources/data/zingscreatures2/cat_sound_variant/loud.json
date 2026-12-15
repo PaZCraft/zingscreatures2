@@ -1,0 +1,24 @@
+{
+  "adult_sounds": {
+    "ambient_sound": "zingscreatures2:entity.cat_loud.ambient",
+    "beg_for_food_sound": "zingscreatures2:entity.cat_loud.beg_for_food",
+    "death_sound": "zingscreatures2:entity.cat_loud.death",
+    "eat_sound": "zingscreatures2:entity.cat_loud.eat",
+    "hiss_sound": "zingscreatures2:entity.cat_loud.hiss",
+    "hurt_sound": "zingscreatures2:entity.cat_loud.hurt",
+    "purr_sound": "zingscreatures2:entity.cat_loud.purr",
+    "purreow_sound": "zingscreatures2:entity.cat_loud.purreow",
+    "stray_ambient_sound": "zingscreatures2:entity.cat_loud.stray_ambient"
+  },
+  "baby_sounds": {
+    "ambient_sound": "zingscreatures2:entity.baby_cat.ambient",
+    "beg_for_food_sound": "zingscreatures2:entity.baby_cat.beg_for_food",
+    "death_sound": "zingscreatures2:entity.baby_cat.death",
+    "eat_sound": "zingscreatures2:entity.baby_cat.eat",
+    "hiss_sound": "zingscreatures2:entity.baby_cat.hiss",
+    "hurt_sound": "zingscreatures2:entity.baby_cat.hurt",
+    "purr_sound": "zingscreatures2:entity.baby_cat.purr",
+    "purreow_sound": "zingscreatures2:entity.baby_cat.purreow",
+    "stray_ambient_sound": "zingscreatures2:entity.baby_cat.stray_ambient"
+  }
+}
