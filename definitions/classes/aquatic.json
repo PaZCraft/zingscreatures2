@@ -18,7 +18,7 @@
   "dimension_surface_block": "minecraft:stone",
   "dimension_underground_block": "minecraft:deepslate",
   "dimension_fluid": "minecraft:water",
-  "dimension_air": "minecraft:air",
+  "dimension_air": "zings_creatures_2:water_air",
   "dimension_world_gen": [],
   "class_powerups": "zings_creatures_2:aquatic/powerups",
   "class_upgrade_weapons": "zings_creatures_2:aquatic/upgrade_weapons",
