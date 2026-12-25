@@ -2,19 +2,28 @@ package net.zingscreatures2.client.renderer.entity;
 
 import net.minecraft.world.entity.AgeableMob;
 import net.zingscreatures2.client.model.creature.birdzing.BirdzingModel;
+import net.zingscreatures2.client.renderer.entity.state.BirdzingRenderState;
+import net.zingscreatures2.world.entity.creature.birdzing.Birdzing;
 import net.zingscreatures2.client.model.creature.birdzing.BabyBirdzingModel;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.resources.model.EquipmentClientInfo.LayerType;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.DyeColor;
+import org.jspecify.annotations.Nullable;
+import net.zingscreatures2.world.entity.creature.birdzing.GenderDifference;
 
-public class BirdzingRenderer extends AgeableMobRenderer<Birdzing, BirdzingRenderState, AbstractBirdzingModel<Birdzing>> {
-    public BirdzingRenderer(final EntityRendererProvider.Context context) {
-        super(context, new BirdzingModel(context.bakeLayer(ModelLayers.BIRDZING)), new BabyBirdzingModel(context.bakeLayer(ModelLayers.BABY_BIRDZING)));
-        this.addLayer(new BirdzingGenderLayer(this));
-        this.addLayer(new BirdzingWingVariantLayer(this, context.getModelSet()));
-        this.addLayer(new BirdzingArmorLayer(this, context.getEquipmentRenderer(), LayerType.BIRDZING_BODY, (state) -> state.bodyArmorItem, new BirdzingModel(context.bakeLayer(ModelLayers.BIRDZING_ARMOR)), (EntityModel)null, 2));
+public class BirdzingRenderer<T extends Birdzing> extends MobRenderer<T, BirdzingRenderer.BirdzingRenderState, BirdzingModel> {
+    private final Identifier BASE_LAYER = Identifier.parse("zingscreatures2:textures/entity/creatures/class_common/birdzing/birdzing.png");
     }
 
     public Identifier getTextureLocation(final BirdzingRenderState state) {
+        super(context, new AnimatedModel(context.bakeLayer(BirdzingModel)))
         return new Identifier("zingscreatures2:textures/entity/creatures/class_common/birdzing/birdzing.png");
         GenderDifference gender = state.gender;
         if (gender == GenderDifference.MALE) {

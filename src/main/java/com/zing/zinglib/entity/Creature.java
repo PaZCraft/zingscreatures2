@@ -1,5 +1,7 @@
 package com.zing.zinglib.entity;
 
+import net.minecraft.world.entity.ai.behavior.SetEntityLookTarget;
+
 public class Creature {
     /// Identifies if the entity is a creatures or not. If false, it is a default entity or a animal/humanoid mob.
     /// Creatures are a special type of entity that have unique behaviors and abilities. They may be used to create custom mobs or NPCs that behave differently from the default entities in the game. For example, a creature may have the ability to fly, swim, or teleport, while a default entity may not have these abilities. Creatures may also have unique AI behaviors that allow them to interact with the player or other entities in the game world in different ways.

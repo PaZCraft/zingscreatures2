@@ -9,6 +9,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.zingscreatures2.client.renderer.entity.state.BirdzingRenderState;
@@ -29,6 +30,7 @@ public abstract class BirdzingModel extends EntityModel<BirdzingRenderState> {
 	private final ModelPart tail;
 
     public BirdzingModel(final ModelPart root) {
+        super(root);
 		this.body = root.getChild("body");
 		this.head = this.body.getChild("head");
 		this.left_wing_lower = this.body.getChild("left_wing_lower");
@@ -43,16 +45,18 @@ public abstract class BirdzingModel extends EntityModel<BirdzingRenderState> {
 		this.tail = this.lower_tail.getChild("tail");
     }
 
-    public void setupAnim(final BirdzingRenderState state) {
-        super.setupAnim(state);
-        this.head.yRot = state.yRot * ((float)Math.PI / 180F);
-        this.head.xRot = state.xRot * ((float)Math.PI / 180F);
-        float animationSpeed = state.walkAnimationSpeed;
-        float animationPos = state.walkAnimationPos;
-        this.leg1.xRot = Mth.cos(animationPos * 0.6662F) * 1.4F * animationSpeed;
-        this.leg2.xRot = Mth.cos(animationPos * 0.6662F + (float)Math.PI) * 1.4F * animationSpeed;
-        this.leg3.xRot = Mth.cos(animationPos * 0.6662F + (float)Math.PI) * 1.4F * animationSpeed;
-        this.leg4.xRot = Mth.cos(animationPos * 0.6662F) * 1.4F * animationSpeed;
+    public void setupAnim(LivingEntityRenderState state) {
+		float limbSwing = state.walkAnimationPos;
+		float limbSwingAmount = state.walkAnimationSpeed;
+		float ageInTicks = state.ageInTicks;
+		float netHeadYaw = state.yRot;
+		float headPitch = state.xRot;
+		this.head.yRot = netHeadYaw / (180F / (float) Math.PI);
+		this.head.xRot = headPitch / (180F / (float) Math.PI);
+		this.leg1.xRot = Mth.cos(limbSwing) * -limbSwingAmount;
+		this.leg4.xRot = Mth.cos(limbSwing) * -limbSwingAmount;
+		this.leg2.xRot = Mth.cos(limbSwing) * limbSwingAmount;
+		this.leg3.xRot = Mth.cos(limbSwing) * limbSwingAmount;
     }
 
     public static LayerDefinition createBodyLayer() {
