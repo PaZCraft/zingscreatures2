@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="[4,]"
+license="All Rights Reserved"
+
+[[mods]]
+modId="zings_creatures_2"
+version="0.0.1"
+displayName="ZiNG's Creatures 2"
+displayURL="https://github.com/PaZCraft/zingscreatures2"
+credits="Created using VS Code"
+authors="ZiNG! Studios"
+description="A sequel to ZiNG's Creatures"
+enumExtensions="META-INF/enumextensions.json"
+
+# Start of user code block mod configuration
+# End of user code block mod configuration
+
+[[mixins]]
+    config = "zingscreatures.mixins.json"
+
+# Start of user code block custom mixins
+# End of user code block custom mixins
+
+[[dependencies.zings_creatures_2]]
+    modId="neoforge"
+    type="required"
+    versionRange="[26.4.1.7-beta]"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.zings_creatures_2]]
+    modId="minecraft"
+    type="required"
+    versionRange="[26.4.1]"
+    ordering="AFTER"
+    side="BOTH"
